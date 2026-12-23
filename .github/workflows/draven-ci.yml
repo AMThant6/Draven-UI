@@ -25,4 +25,4 @@ jobs:
         run: go build -trimpath .
       - name: Host manager checks
         working-directory: draven
-        run: python3 -m unittest -v test_host.py && bash -n install.sh dravenctl build-release.sh renew-hook.sh
+        run: python3 -m unittest -v test_host.py test_public_access.py && bash -n install-online.sh install.sh dravenctl build-release.sh renew-hook.sh

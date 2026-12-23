@@ -15,16 +15,14 @@ sudo bash install.sh --enable-ufw
 
 The switch authorizes enabling UFW on an otherwise fresh machine. It preserves detected SSH ports and does not reset an active firewall's policy. Do not use that switch to convert a host with existing production networking. If UFW is active already, `sudo bash install.sh` suffices.
 
-The installer checks the bundled checksum, installs dependencies from the OS package repositories, refuses existing panel paths and conflicting listeners, initialises secure random credentials/base path, generates a 14-day local bootstrap TLS certificate, enables systemd services and checks panel/subscription availability. It prints the login, SSH tunnel command, URL and certificate fingerprint. Existing 3X-UI installs are intentionally refused.
+The installer checks the bundled checksum, installs dependencies from the OS package repositories, refuses existing panel paths and conflicting listeners, initialises secure random credentials/base path, generates a 14-day local bootstrap TLS certificate, enables systemd services and checks panel/subscription availability. The revised installer opens TCP 8443 in UFW and prints the credentials, public HTTPS URL and temporary certificate fingerprint. The original v0.1.0 release bundle retains its local-only installer; use the revised online entry point in the repository README for direct access. Existing 3X-UI installs are intentionally refused.
 
 ### First browser login
-The bootstrap intentionally binds to loopback until trusted TLS is provisioned. Use the printed SSH tunnel and verify the certificate fingerprint before accepting the browser's self-signed certificate. Example from your computer:
+The revised installer binds the dashboard to IPv4 on TCP 8443 and opens UFW after a local health check. Open the printed URL, e.g. `https://YOUR_VPS_IP:8443/<random-path>/`. The bootstrap certificate is self-signed and valid for 14 days; verify the exact SHA-256 fingerprint before accepting it. Never send credentials over HTTP. Change the username/password and enable TOTP via **Panel Settings → Security**, and configure trusted TLS promptly. Provider firewalls must also permit TCP 8443.
 
-```bash
-ssh -L 8443:127.0.0.1:8443 user@YOUR_VPS_IP
-```
+If public IPv4 cannot be detected (e.g. NAT), pass `--public-ip YOUR_VPS_IP`. To opt out of direct access, pass `--local-only` and use the printed SSH tunnel. Subscriptions remain local-only until trusted domain HTTPS is provisioned.
 
-Open the precise URL printed by the installer, e.g. `https://localhost:8443/<random-path>/`. Keep that URL and initial password private. Change the password and enable TOTP via panel security settings.
+For a previously installed local-only **v0.1.0 test server**, use the reviewed `draven/enable-public-access.py` with `--public-ip YOUR_VPS_IP` as root. It backs up the DB, rotates the administrator password, generates a temporary IP-SAN certificate, preserves the base path/subscriptions/inbounds, checks service health and opens TCP 8443. If any step fails, it attempts to restore the previous database and private listener. A successful conversion prints the new password and direct URL. Do not share the password or run it on a production server.
 
 ### Domain setup
 1. In **Server management → Domain & TLS**, enter your public domain, email and scoped Cloudflare token.
@@ -42,7 +40,7 @@ Create an inbound in the retained Inbounds screen. Default proposed client port:
 |---|---:|---|
 | SSH | existing | preserved |
 | VPN | 443 or selected port | inbound-specific, TCP/UDP |
-| Panel | 8443 TCP | loopback until domain setup |
+| Panel | 8443 TCP | public HTTPS by default (optional local-only) |
 | Subscription | 2096 TCP | loopback until domain setup |
 | HTTP-01 | none | DNS-01 used |
 
