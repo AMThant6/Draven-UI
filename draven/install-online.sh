@@ -3,8 +3,12 @@
 set -euo pipefail
 umask 077
 [[ $EUID -eq 0 ]] || { echo "Run with sudo."; exit 1; }
-case "${1:-}" in ""|--enable-ufw) ;; *) echo "Usage: sudo bash install-online.sh [--enable-ufw]"; exit 2;; esac
+# The reviewed local installer validates --enable-ufw, --public-ip and --local-only.
 tag="v0.1.0"
+# Installer-only revision: keep the published v0.1.0 binary release intact.
+installer_ref="e055901fdf33c6b8500167644903826b034c58c2"
+installer_sha="253017d1551759c62c63af798727d29ac875b035951b76d84270237058ea77bd"
+release_sha="02bf042f0fbab96d2a8eb74b3f8c822b4919402e941b156ac9afb8b5806e7bb1"
 repository="AMThant6/Draven-UI"
 case "$(uname -m)" in
   x86_64) arch=amd64;;
@@ -21,7 +25,7 @@ echo "Downloading Draven-UI $tag..."
 curl --proto '=https' --tlsv1.2 -fsSL --retry 3 -o "$tmp/$asset" "$url/$asset"
 curl --proto '=https' --tlsv1.2 -fsSL --retry 3 -o "$tmp/${asset}.sha256" "$url/${asset}.sha256"
 expected="$(awk 'NR==1{print $1}' "$tmp/${asset}.sha256")"
-[[ "$expected" =~ ^[[:xdigit:]]{64}$ ]] || { echo "Invalid release checksum."; exit 1; }
+[[ "$expected" == "$release_sha" ]] || { echo "Release checksum differs from the pinned digest."; exit 1; }
 printf '%s  %s\n' "$expected" "$tmp/$asset" | sha256sum --check -
 # Unpack only expected flat release files. No archives are extracted as root
 # into a system directory; install.sh checks the internal tarball too.
@@ -45,6 +49,9 @@ with zipfile.ZipFile(src) as z:
 if not {"install.sh","SHA256SUMS","draven-ui-linux-amd64.tar.gz","host.py"}.issubset(seen):
     raise ValueError("Required release files missing")
 PY
-echo "Release integrity verified."
+echo "Release integrity verified. Fetching the reviewed direct-access installer."
+curl --proto '=https' --tlsv1.2 -fsSL --retry 3 -o "$tmp/revised-install.sh" "https://raw.githubusercontent.com/$repository/$installer_ref/draven/install.sh"
+printf '%s  %s\n' "$installer_sha" "$tmp/revised-install.sh" | sha256sum --check -
 cd "$tmp/release"
+cp "$tmp/revised-install.sh" install.sh
 bash install.sh "$@"
