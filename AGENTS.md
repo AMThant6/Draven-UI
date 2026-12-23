@@ -1,0 +1,4 @@
+Draven-UI is a GPL-3.0 3X-UI fork with a distinct ad-free UI and Linux host manager. Upstream pinned at f53bbe8bb7017fab300507b5ba9d5f82b2b498e8; retain licence and attribution.
+Build frontend: cd frontend && npm ci && npm run build && npm run typecheck (Node 26/npm 11; lockfile). Go 1.27.5, CGO: go build -trimpath .
+Host tests: cd draven && python3 -m unittest -v test_host.py.
+Draven-only code: frontend/src/pages/draven, internal/web/controller/draven.go, draven/. Bump draven/VERSION for releases. See draven/DEVELOPMENT.md. Do NOT use upstream installer/update scripts, publish upstream workflows, or touch production VPS. Keep device limiting deferred. Never re-enable upstream panel self-updates. Host operations: session+CSRF only; fixed actions, no arbitrary commands, secret logs, or destructive firewall changes.

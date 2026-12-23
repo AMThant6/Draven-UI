@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+helper=/usr/local/lib/draven-ui/host.py
+case "${1:-}" in
+ status) exec python3 "$helper" status ;;
+ stage) [[ $# -eq 3 ]] || { echo "Usage: sudo dravenctl stage RELEASE.tar.gz TRUSTED_SHA256"; exit 2; }; exec python3 "$helper" stage "$2" "$3" ;;
+ backup) exec python3 "$helper" backup ;;
+ restart) exec systemctl restart draven-ui.service ;;
+ logs) exec journalctl -u draven-ui.service -u draven-host-job.service -n 100 --no-pager ;;
+ version) exec cat /usr/local/x-ui/draven-version ;;
+ *) echo "Usage: dravenctl {status|stage|backup|restart|logs|version}"; exit 2 ;;
+esac

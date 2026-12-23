@@ -1,0 +1,10 @@
+[Unit]
+Description=Sync Draven-UI firewall after inbound changes
+
+[Timer]
+OnBootSec=30s
+OnUnitActiveSec=30s
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

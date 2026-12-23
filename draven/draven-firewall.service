@@ -1,0 +1,8 @@
+[Unit]
+Description=Synchronize enabled Draven-UI inbound firewall rules
+After=draven-ui.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/lib/draven-ui/host.py sync
+UMask=0077

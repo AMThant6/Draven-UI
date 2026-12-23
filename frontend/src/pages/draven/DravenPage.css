@@ -1,0 +1,31 @@
+.draven-console{max-width:1240px;margin:0 auto;padding:26px;display:flex;flex-direction:column;gap:20px;color:var(--ant-color-text)}
+.draven-head{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.draven-head h1{font-size:32px;letter-spacing:-1.2px;line-height:1.2;margin:7px 0;font-weight:750}
+.draven-head p,.draven-card p{margin:0;color:var(--ant-color-text-secondary);line-height:1.55}
+.draven-brand{color:#23b7a5;font-size:11px;font-weight:800;letter-spacing:2px}
+.draven-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.draven-metric,.draven-card{border:1px solid var(--ant-color-border-secondary);background:var(--ant-color-bg-container);border-radius:14px;padding:18px}
+.draven-metric>div{display:flex;gap:9px;color:var(--ant-color-text-secondary);align-items:center;font-size:12px;margin-bottom:12px}
+.draven-metric .anticon,.draven-card-title>.anticon{color:#23b7a5;font-size:20px}
+.draven-metric strong{font-size:17px;line-height:1.3;overflow-wrap:anywhere}
+.draven-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+.draven-card{display:flex;flex-direction:column;gap:16px;min-width:0}
+.draven-card-title{display:flex;align-items:center;gap:12px}
+.draven-card-title>div{flex:1;min-width:0}
+.draven-card-title h2{margin:0;font-size:17px;font-weight:700}
+.draven-card-title p{font-size:12px}
+.draven-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.draven-form label{display:flex;flex-direction:column;gap:7px;font-size:12px;font-weight:550}
+.draven-full{grid-column:1/-1}
+.draven-ports{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:var(--ant-color-fill-quaternary);padding:12px;border-radius:9px}
+.draven-ports div{display:flex;flex-direction:column;gap:5px}
+.draven-ports small{color:var(--ant-color-text-secondary);font-size:11px}
+.draven-ports b{font-size:12px}
+.draven-note{font-size:12px!important}
+.draven-rule{display:flex;align-items:center;justify-content:space-between;gap:9px;border-bottom:1px solid var(--ant-color-border-secondary);padding-bottom:10px;font-size:13px}
+.draven-rule .ant-tag{margin:0}
+.draven-list{padding-left:17px;margin:0;font-size:12px;line-height:1.8;word-break:break-word}
+.draven-card>button:last-child{margin-top:auto}
+.draven-attribution{font-size:11px;color:var(--ant-color-text-secondary)}
+@media(max-width:850px){.draven-grid{grid-template-columns:1fr}.draven-metrics{grid-template-columns:repeat(2,1fr)}.draven-console{padding:16px}}
+@media(max-width:470px){.draven-form{grid-template-columns:1fr}.draven-full{grid-column:auto}.draven-head h1{font-size:24px}.draven-ports{grid-template-columns:1fr}.draven-metric{padding:12px}}
